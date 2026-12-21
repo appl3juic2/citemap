@@ -1,0 +1,18 @@
+name = "citemap-proxy"
+main = "src/index.js"
+compatibility_date = "2026-12-15"
+workers_dev = true
+
+# 공개 프론트 주소. 로컬 테스트 중에는 "*" 그대로 두고, 배포 시 GitHub Pages 주소로 좁힌다.
+[vars]
+ALLOWED_ORIGIN = "*"
+DAILY_SOFT_LIMIT = "800"      # 공모전 키 한도 1,000/일 (평일) — 80%에서 멈춤
+SUNDAY_SOFT_LIMIT = "80"      # 일요일은 한도가 10/분·100/일 — 80%에서 멈춤
+# EDGE_TTL_SECONDS 는 src/index.js 상수(12시간).
+
+# 1) 키: 절대 파일에 쓰지 말 것. 터미널에서:
+#    npx wrangler secret put GENRANK_API_KEY
+# 2) 일일 한도 카운터(선택, 권장): KV 네임스페이스를 만들어 아래 주석을 풀고 id를 채운다.
+# [[kv_namespaces]]
+# binding = "CITEMAP_KV"
+# id = "REPLACE_WITH_KV_NAMESPACE_ID"

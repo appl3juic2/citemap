@@ -1,0 +1,8 @@
+node_modules/
+.dev.vars
+.wrangler/
+dist/
+.DS_Store
+# 비밀값은 절대 커밋하지 않는다 (대회 규정: 저장소에 API 키를 올리면 실격)
+*.key
+*.env

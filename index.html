@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CiteMap — AI가 베껴 읽은 출처 역추적 | GenRank.com</title>
+  <meta name="description" content="GenRank.com API v2로 AI 6곳의 추천 순위와 실제로 인용한 출처를 나란히 보여주는 인용 역추적 지도, CiteMap." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">⌖</span>
+      <div>
+        <div class="brand-name">CiteMap</div>
+        <div class="brand-sub">AI가 베껴 읽은 출처 역추적기</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="mode-badge" class="pill pill-mode">데모 스냅샷</span>
+      <span class="pill">GenRank.com API v2</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="landing" class="landing">
+      <div class="hero">
+        <p class="kicker">이번 주, AI 6곳은 어디서 베껴 왔을까</p>
+        <h1>AI 추천 1위가<br /><span class="accent">정말 1위</span>일까?</h1>
+        <p class="lede">GenRank.com API v2로 AI 6곳의 추천 순위와 <strong>실제로 인용한 출처</strong>를 나란히 놓고 역추적합니다.</p>
+      </div>
+      <form id="search-form" class="search" role="search">
+        <label class="sr-only" for="q">카테고리 검색</label>
+        <input id="q" name="q" type="search" placeholder="카테고리 검색 (예: 청소기, 치과)" autocomplete="off" />
+        <button type="submit">역추적</button>
+      </form>
+      <div id="search-results" class="search-results" hidden></div>
+      <div class="chips" id="demo-chips"></div>
+      <p class="fineprint">출처: GenRank.com · 주간 측정(매주 일요일 00:00 KST 시작) · 순위는 품질·판매량이 아니라 AI 답변 언급 점수입니다.</p>
+    </section>
+
+    <section id="board" class="board" hidden>
+      <div class="cat-head">
+        <div>
+          <p class="kicker" id="cat-parent">제품 › 홈 및 리빙</p>
+          <h2 id="cat-name">청소기 및 로봇청소기</h2>
+          <div class="meta-row" id="cat-meta"></div>
+        </div>
+        <div class="attr-box">
+          <strong>출처: GenRank.com</strong>
+          <span id="cat-week"></span>
+        </div>
+      </div>
+
+      <div id="insight-strip" class="insight-strip"></div>
+
+      <section class="grid-2">
+        <article class="card">
+          <header class="card-head">
+            <h3>① 이번 주 순위</h3>
+            <span class="hint">AI 6곳 답변 언급 점수</span>
+          </header>
+          <ol id="rank-list" class="rank-list"></ol>
+        </article>
+        <article class="card">
+          <header class="card-head">
+            <h3>② 이번 주 인용 출처 지도</h3>
+            <span class="hint" id="citation-hint">도메인 · 답변 수</span>
+          </header>
+          <div class="surface-chips" id="surface-chips"></div>
+          <ul id="citation-list" class="citation-list"></ul>
+        </article>
+      </section>
+
+      <section class="card">
+        <header class="card-head">
+          <h3>③ 질문 하나로 AI 6곳 역추적</h3>
+          <select id="question-select" aria-label="질문 선택"></select>
+        </header>
+        <div id="question-body"></div>
+      </section>
+
+      <section class="card" id="entity-card">
+        <header class="card-head">
+          <h3>④ 1위 브랜드조차, 인용은 남의 글에서</h3>
+          <span class="hint">최근 4주 · 답변에 함께 이름이 오른 출처</span>
+        </header>
+        <div id="entity-body"></div>
+      </section>
+
+      <section class="card" id="opportunity-card">
+        <header class="card-head">
+          <h3>⑤ 이번 주 관찰 카드</h3>
+          <span class="hint">광고비 0원, 글 올릴 자리 찾기</span>
+        </header>
+        <div id="opportunity-body"></div>
+      </section>
+
+      <footer class="board-footer">
+        <p><strong>출처: GenRank.com</strong> · <span id="foot-week"></span> · 방법론 <span id="foot-method"></span></p>
+        <p class="fineprint">이 화면의 순위와 인용 수는 AI 답변이 특정 질문에서 어떤 이름·출처를 언급·인용했는지를 센 값이며, 품질·판매량·인과관계를 뜻하지 않습니다. GenRank.com 데이터는 출처를 표기해 이용하며 원자료를 재판매하지 않습니다.</p>
+        <button id="back-btn" class="ghost" type="button">다른 카테고리 찾기</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
