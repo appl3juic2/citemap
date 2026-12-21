@@ -172,10 +172,10 @@ main { max-width: 1120px; margin: 0 auto; padding: clamp(18px, 3vw, 36px) clamp(
 .entity-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .entity-chip { font-size: 12px; padding: 3px 7px; border-radius: 7px; background: rgba(255, 255, 255, 0.06); color: var(--text); }
 .entity-chip .r { color: var(--accent); font-weight: 800; margin-right: 3px; }
-.model-cits { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.model-cits li { font-size: 12.5px; display: flex; gap: 6px; align-items: baseline; }
+.model-cits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.model-cits li { font-size: 12.5px; display: flex; gap: 6px; align-items: baseline; min-width: 0; }
 .cit-dom { color: var(--cyan); font-weight: 700; white-space: nowrap; }
-.cit-title { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cit-title { color: var(--muted); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .model-card details { border-top: 1px dashed var(--line); padding-top: 8px; }
 .model-card summary { cursor: pointer; color: var(--muted); font-size: 12.5px; }
 .answer-text { white-space: pre-wrap; word-break: break-word; font-size: 13px; color: #d7e0ee; margin-top: 8px; max-height: 260px; overflow: auto; padding-right: 4px; }
